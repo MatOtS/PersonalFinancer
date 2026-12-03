@@ -4,8 +4,8 @@ Last updated: 2026-11-19
 
 ## Status
 - Project phase: in production (first deploy 2026-11-19, see `docs/deploy.md`)
-- Active work: none. 001 to 012 are done and merged; production runs on Vercel + Supabase
-- Next step: the owner chooses the next work from `docs/backlog.md` (open items: 25 to 33, 35, 36)
+- Active work: 013-feedback-report (spec and map approved, 5 slices, `core`; branch `feat/013-feedback-report`; S1 done: domain rules in `src/domain/feedback.ts`, 17 tests written by the owner, `npm run check` green; S2 to S5 pending); production runs on Vercel + Supabase
+- Next step: commit S1 (the owner orders it), then `/artificer-build 013 S2` (the call to GitHub, `src/lib/github/issues.ts`). The owner adds `GITHUB_ISSUES_TOKEN` to Vercel Production before the real report test
 
 ## Workflow
 - Ownership: own
@@ -29,6 +29,7 @@ Last updated: 2026-11-19
 | 010 | invoice-payment | small | done (owner QA) | 3/3 |
 | 011 | home-dashboard | feature | done (owner QA) | 10/10 |
 | 012 | freelance-dashboard | small | done (owner QA) | 4/4 |
+| 013 | feedback-report | feature | S1 done | 1/5 slices |
 
 ## Key decisions
 - 2026-10-05 Rebuild from scratch in the same repo. Project phases are decided from zero, not documented from the old code (treated as a **new** project).
