@@ -34,7 +34,7 @@ Spec: `work/013-feedback-report/spec.md`
 Each slice: at most 200 changed lines, in dependency order; about one hour each in `core`.
 - [x] **S1. Rules of the report (domain).** Scenarios: required fields, title max, message max, text as written, page, issue content. Files: `src/domain/feedback.ts`, `src/domain/feedback.test.ts`.
   - Done when: the unit tests of every rule and boundary are green and `npm run check` passes.
-- [ ] **S2. The call to GitHub.** Scenarios: sends the report, GitHub fails, not configured. Files: `src/lib/github/issues.ts`, `src/lib/github/issues.test.ts`.
+- [x] **S2. The call to GitHub.** Scenarios: sends the report, GitHub fails, not configured. Files: `src/lib/github/issues.ts`, `src/lib/github/issues.test.ts`.
   - Done when: tests with a fake `fetch` prove the request (URL, headers, body with labels and assignee), the two failures and that nothing is called without a token.
 - [ ] **S3. The endpoint.** Scenarios: session ended, validation repeated on the server, no user data, GitHub fails, not configured. Files: `src/app/api/feedback/route.ts`, `route.test.ts`.
   - Done when: route tests are green for every status and the issue sent has no user data.
@@ -57,6 +57,7 @@ None. No migration, no stored data. The secret `GITHUB_ISSUES_TOKEN` lives in `.
 | How the flow is tested | reversible | Unit tests with a fake `fetch`; e2e with the browser intercepting `/api/feedback`; the real issue is a manual check | Unit tests only plus one e2e for "not configured" | "p1 A" | owner |
 | Wait for GitHub | reversible | 15 seconds, then "No se pudo enviar el reporte…" | 5 s, 10 s | "p2 15 segundos" | owner |
 | Body of the issue | reversible | The message as written, then `---`, `Página: <route>`, `Fecha: dd/mm/aaaa` (Madrid) | Data first, then the message | "p3 a" | owner |
+| Timeout of the GitHub call | reversible | Reuse `createFetchWithTimeout` (`src/lib/supabase/fetch-with-timeout.ts`) with 15 s from `createIssue` | Own `AbortSignal` inside `createIssue` | "A" | owner |
 | Level for this work | framework setting | `core`, sessions of about one hour | stay in `off` | "vamos a hacerlo en core, ... sesiones de aprox 1 hora" | owner |
 
 Existing decisions that apply: ADR-20 (Base UI `Modal` and toast), dates in Europe/Madrid, principles 3 (logic apart from the UI), 4 (tests as a gate), 5 (no user data in the issue; the repository is public) and 6 (UI in Spanish), the conventions of `src/app/api/invoices/[id]/pdf/route.tsx` (session checked in the route).
