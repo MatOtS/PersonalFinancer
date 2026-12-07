@@ -4,8 +4,8 @@ Last updated: 2026-11-19
 
 ## Status
 - Project phase: in production (first deploy 2026-11-19, see `docs/deploy.md`)
-- Active work: 013-feedback-report (spec and map approved, 5 slices, `core`; branch `feat/013-feedback-report`; S1 done and committed (`a2c90ee`); S2 done (the call to GitHub, `src/lib/github/issues.ts`, 8 tests by the owner, `npm run check` green), commit pending; S3 to S5 pending); production runs on Vercel + Supabase
-- Next step: commit S2 (the owner orders it), then `/artificer-build 013 S3` (the endpoint `src/app/api/feedback/route.ts`: session check, validation again, `createIssue`; the 502 should log why GitHub failed, already logged in `createIssue`). The owner adds `GITHUB_ISSUES_TOKEN` to Vercel Production before the real report test
+- Active work: 013-feedback-report (spec and map approved, 5 slices, `core`; branch `feat/013-feedback-report`; S1 and S2 done and committed; S3 done (the endpoint `src/app/api/feedback/route.ts`, 10 route tests by the owner, `npm run check` green), commit pending; S4 (button and form) and S5 (browser tests and docs) pending); production runs on Vercel + Supabase
+- Next step: commit S3 (the owner orders it), then `/artificer-build 013 S4` (`text-area-field.tsx`, `report-form.tsx`, `report-button.tsx`, `sidebar.tsx`, `.env.example`; split into S4a form and S4b button if over 200 lines). The owner adds `GITHUB_ISSUES_TOKEN` to Vercel Production before the real report test
 
 ## Workflow
 - Ownership: own
@@ -29,7 +29,7 @@ Last updated: 2026-11-19
 | 010 | invoice-payment | small | done (owner QA) | 3/3 |
 | 011 | home-dashboard | feature | done (owner QA) | 10/10 |
 | 012 | freelance-dashboard | small | done (owner QA) | 4/4 |
-| 013 | feedback-report | feature | S2 done | 2/5 slices |
+| 013 | feedback-report | feature | S3 done | 3/5 slices |
 
 ## Key decisions
 - 2026-10-05 Rebuild from scratch in the same repo. Project phases are decided from zero, not documented from the old code (treated as a **new** project).

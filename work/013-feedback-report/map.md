@@ -36,7 +36,7 @@ Each slice: at most 200 changed lines, in dependency order; about one hour each 
   - Done when: the unit tests of every rule and boundary are green and `npm run check` passes.
 - [x] **S2. The call to GitHub.** Scenarios: sends the report, GitHub fails, not configured. Files: `src/lib/github/issues.ts`, `src/lib/github/issues.test.ts`.
   - Done when: tests with a fake `fetch` prove the request (URL, headers, body with labels and assignee), the two failures and that nothing is called without a token.
-- [ ] **S3. The endpoint.** Scenarios: session ended, validation repeated on the server, no user data, GitHub fails, not configured. Files: `src/app/api/feedback/route.ts`, `route.test.ts`.
+- [x] **S3. The endpoint.** Scenarios: session ended, validation repeated on the server, no user data, GitHub fails, not configured. Files: `src/app/api/feedback/route.ts`, `route.test.ts`.
   - Done when: route tests are green for every status and the issue sent has no user data.
 - [ ] **S4. The button and the form.** Scenarios: opens with the form, required fields (displayed), double click, keeps what was written, empty after sending or reloading, success toast, keyboard. Files: `text-area-field.tsx`, `report-form.tsx`, `report-button.tsx`, `sidebar.tsx`, `.env.example`.
   - Done when: unit tests of the form pass, and the button works in the browser at 1280 px, light and dark, with zero console errors. If it goes over 200 lines, split it into the form (S4a) and the button with the sidebar (S4b).
@@ -58,6 +58,8 @@ None. No migration, no stored data. The secret `GITHUB_ISSUES_TOKEN` lives in `.
 | Wait for GitHub | reversible | 15 seconds, then "No se pudo enviar el reporte…" | 5 s, 10 s | "p2 15 segundos" | owner |
 | Body of the issue | reversible | The message as written, then `---`, `Página: <route>`, `Fecha: dd/mm/aaaa` (Madrid) | Data first, then the message | "p3 a" | owner |
 | Timeout of the GitHub call | reversible | Reuse `createFetchWithTimeout` (`src/lib/supabase/fetch-with-timeout.ts`) with 15 s from `createIssue` | Own `AbortSignal` inside `createIssue` | "A" | owner |
+| Bad request to the endpoint | reversible | A `Content-Type` that is not `application/json`, or a body that is not valid JSON or not an object with `type`, `title`, `message` and `page` as texts, answers 403 with no body and creates nothing | Other codes (400, 415) | "que devuelva 403, y nada más, no quiero gastar tiempo en algo así" | owner |
+| Order of the checks in the endpoint | reversible | Session first (401), then content type and body (403), then validation (422), then GitHub (200, 502, 503) | Body first | Existing: the session check is the first line of the route (Risks of this map) | owner (map approved) |
 | Level for this work | framework setting | `core`, sessions of about one hour | stay in `off` | "vamos a hacerlo en core, ... sesiones de aprox 1 hora" | owner |
 
 Existing decisions that apply: ADR-20 (Base UI `Modal` and toast), dates in Europe/Madrid, principles 3 (logic apart from the UI), 4 (tests as a gate), 5 (no user data in the issue; the repository is public) and 6 (UI in Spanish), the conventions of `src/app/api/invoices/[id]/pdf/route.tsx` (session checked in the route).

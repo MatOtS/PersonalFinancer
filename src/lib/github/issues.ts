@@ -34,7 +34,10 @@ export async function createIssue(
       },
       body: JSON.stringify(issue),
     });
-    if (!response.ok) return { ok: false, reason: "failed" };
+    if (!response.ok) {
+      console.error("GitHub responded with: ", response.status);
+      return { ok: false, reason: "failed" };
+    }
   } catch (error) {
     // Only the error is logged: the token and the report text never are.
     console.error("GitHub issue could not be created:", error);
