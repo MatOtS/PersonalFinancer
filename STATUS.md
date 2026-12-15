@@ -4,8 +4,8 @@ Last updated: 2026-12-15
 
 ## Status
 - Project phase: in production (first deploy 2026-11-19, see `docs/deploy.md`)
-- Active work: 013-feedback-report (spec and map approved, 5 slices, `wand` with Learning on; branch `feat/013-feedback-report`; S1, S2 and S3 committed, S4 done and waiting for the diff approval and the commit: `TextAreaField`, `ReportForm`, `failureMessage`, `ReportButton`, the sidebar button and `GITHUB_ISSUES_TOKEN` in `.env.example`; S5 pending: browser tests and docs); production runs on Vercel + Supabase
-- Next step: approve the S4 diff and commit it (the Artificer v0.5 upgrade goes in the same work item), then `/artificer-build 013 S5` (`tests/e2e/feedback.spec.ts`, `shell.spec.ts`, `keyboard.spec.ts`, `docs/architecture.md`, `docs/deploy.md`), then `/artificer-verify 013`. The owner adds `GITHUB_ISSUES_TOKEN` to Vercel Production before the real report test
+- Active work: 013-feedback-report (spec and map approved, 5 slices, `wand` with Learning on; branch `feat/013-feedback-report`; S1 to S4 committed, S5 done (browser tests of the report form, Tab order in `shell.spec.ts` and `keyboard.spec.ts`, docs) waiting for the commit; all slices checked, next is the verification of the work item); production runs on Vercel + Supabase
+- Next step: `/artificer-verify 013` (all five slices are done); then commit S5, open the PR and merge (the owner decides). The owner adds `GITHUB_ISSUES_TOKEN` to Vercel Production before the real report test
 
 ## Workflow
 - Ownership: own
@@ -30,7 +30,7 @@ Last updated: 2026-12-15
 | 010 | invoice-payment | small | done (owner QA) | 3/3 |
 | 011 | home-dashboard | feature | done (owner QA) | 10/10 |
 | 012 | freelance-dashboard | small | done (owner QA) | 4/4 |
-| 013 | feedback-report | feature | S4 done, S5 pending | 4/5 slices |
+| 013 | feedback-report | feature | S5 done, verifying | 5/5 slices |
 
 ## Key decisions
 - 2026-10-05 Rebuild from scratch in the same repo. Project phases are decided from zero, not documented from the old code (treated as a **new** project).

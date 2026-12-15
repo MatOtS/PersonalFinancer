@@ -40,7 +40,7 @@ Each slice: at most 200 changed lines, in dependency order; about one hour each 
   - Done when: route tests are green for every status and the issue sent has no user data.
 - [x] **S4. The button and the form.** Scenarios: opens with the form, required fields (displayed), double click, keeps what was written, empty after sending or reloading, success toast, keyboard. Files: `text-area-field.tsx`, `report-form.tsx`, `report-button.tsx`, `sidebar.tsx`, `.env.example`.
   - Done when: unit tests of the form pass, and the button works in the browser at 1280 px, light and dark, with zero console errors. If it goes over 200 lines, split it into the form (S4a) and the button with the sidebar (S4b).
-- [ ] **S5. Browser tests and documentation.** Scenarios: all UI scenarios in the browser. Files: `tests/e2e/feedback.spec.ts`, `shell.spec.ts`, `keyboard.spec.ts`, `docs/architecture.md`, `docs/deploy.md`.
+- [x] **S5. Browser tests and documentation.** Scenarios: all UI scenarios in the browser. Files: `tests/e2e/feedback.spec.ts`, `shell.spec.ts`, `keyboard.spec.ts`, `docs/architecture.md`, `docs/deploy.md`.
   - Done when: `npm run check`, `npm run test:e2e` (also with `CI=1`) are green; manual: a real report from the app creates the issue (needs the token in Vercel).
 
 ## Data
@@ -67,6 +67,7 @@ None. No migration, no stored data. The secret `GITHUB_ISSUES_TOKEN` lives in `.
 | Which statuses are logged | reversible | `ReportButton` writes `console.error(response.status, ...)` for every status that is not 200 or 422 (the known 401, 403, 502 and 503 included), not only the unknown ones; supersedes the narrower rule in "Messages of the form for a failed request" | Log only the statuses that `failureMessage` does not know | "lo mantengo como está" | owner |
 | Where the Artificer v0.5 upgrade goes | reversible | The changes of `/artificer-upgrade` (`STATUS.md`, project `CLAUDE.md`, the heading of the 013 spec) go in the same work item and PR as 013, not in a separate `chore/` PR | A separate `chore/artificer-upgrade-v0.5` PR from `main` | "metemos lo del upgrade de Artificer en la 013" | owner |
 | Field errors while sending again | reversible | `ReportButton` does not clear `errors` when a new sending starts; they are replaced by the next 422 or emptied by a success | Clear `errors` together with `failure` at the start of each sending | "dejamos eso" (after seeing the 502 message in the form) | owner |
+| Console watch in the report tests | reversible | Only the happy path and the keyboard test of `feedback.spec.ts` use `watchConsole`/`expectNoConsoleErrors`; the failure tests do not, because `ReportButton` writes `console.error` and the browser logs the failed request by itself | Watch the console in every test and filter those messages | "si, hacemos así" | owner |
 | Level for this work | framework setting | `core`, sessions of about one hour | stay in `off` | "vamos a hacerlo en core, ... sesiones de aprox 1 hora" | owner |
 
 Existing decisions that apply: ADR-20 (Base UI `Modal` and toast), dates in Europe/Madrid, principles 3 (logic apart from the UI), 4 (tests as a gate), 5 (no user data in the issue; the repository is public) and 6 (UI in Spanish), the conventions of `src/app/api/invoices/[id]/pdf/route.tsx` (session checked in the route).
