@@ -123,5 +123,8 @@ Scenario: A report is not sent twice by double clicking
 - Screenshots or file attachments (owner decision).
 - Data of the user in the report (owner decision).
 
-## Open questions
+## Parked questions
 - None.
+
+## Rules
+

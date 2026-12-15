@@ -18,6 +18,15 @@ Next.js 16 has breaking changes (for example `src/proxy.ts` instead of `middlewa
 - After every change, run `npm run check`.
 - Visual changes: verify with the Chrome DevTools MCP at 1280 px, light and dark, and check the console. 375 px from phase 2.
 
+## Verification tools
+Checks this project already has. Artificer runs only these (layer 1 of the verification) and never suggests or installs others.
+- Tests: `npm run test` (Vitest, unit), `npm run test:db` (pgTAP, needs the local database), `npm run test:e2e` (Playwright)
+- Types: `npm run typecheck` (`tsc --noEmit`)
+- Lint: `npm run lint` (ESLint), `npm run format:check` (Prettier)
+- Architecture rules: none
+- Mutation testing: none
+- Security and secrets scanners: none
+
 ## Rules
 - Read `STATUS.md`, `docs/principles.md` and the active work item in `work/` before touching code.
 - Follow the `artificer` skill.
