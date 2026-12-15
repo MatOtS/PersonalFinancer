@@ -4,8 +4,8 @@ Last updated: 2026-12-15
 
 ## Status
 - Project phase: in production (first deploy 2026-11-19, see `docs/deploy.md`)
-- Active work: 013-feedback-report (spec and map approved, 5 slices, `wand` with Learning on; branch `feat/013-feedback-report`; S1 to S4 committed, S5 done (browser tests of the report form, Tab order in `shell.spec.ts` and `keyboard.spec.ts`, docs) waiting for the commit; all slices checked, next is the verification of the work item); production runs on Vercel + Supabase
-- Next step: `/artificer-verify 013` (all five slices are done); then commit S5, open the PR and merge (the owner decides). The owner adds `GITHUB_ISSUES_TOKEN` to Vercel Production before the real report test
+- Active work: none (013-feedback-report is done and merged; the next work item is not chosen yet); production runs on Vercel + Supabase
+- Next step: the owner adds `GITHUB_ISSUES_TOKEN` to Vercel Production (see `docs/deploy.md`) and sends one real report from production; then choose the next work item (`/artificer-backlog` or `/artificer-spec`)
 
 ## Workflow
 - Ownership: own
@@ -30,7 +30,7 @@ Last updated: 2026-12-15
 | 010 | invoice-payment | small | done (owner QA) | 3/3 |
 | 011 | home-dashboard | feature | done (owner QA) | 10/10 |
 | 012 | freelance-dashboard | small | done (owner QA) | 4/4 |
-| 013 | feedback-report | feature | S5 done, verifying | 5/5 slices |
+| 013 | feedback-report | feature | done (owner QA) | 5/5 |
 
 ## Key decisions
 - 2026-10-05 Rebuild from scratch in the same repo. Project phases are decided from zero, not documented from the old code (treated as a **new** project).
@@ -75,6 +75,7 @@ Last updated: 2026-12-15
 - 2026-11-07 003: the verify found that an unexpected error in the settings actions shows no message. Fix slice F1 was built and then dropped by the owner before any commit (too big for the problem, 6 more review points); it stays as a bug in `docs/backlog.md` item 28 and the scenario was removed from the spec. A11y gaps (items 25, 26) and the missing ADR-18/19 (item 27) are also in the backlog.
 - 2026-11-07 003 verified: VERDICT APPROVED (295 unit, 17 pgTAP, 84 browser tests green, build green). Spec marked `done`.
 - 2026-11-17 003 merged into `main`. 004 quick-movement-entry spec approved by the owner (a button at the top right opens a form from any screen; all the data of the previous app; accessibility of the color-only error of personal or freelance sent to backlog item 29). Two details are left for the map: where the button and the confirmation pop-up go.
+- 2026-12-15 013 feedback-report done and merged into `main` (PRs #36, #38): a Reportar button in the sidebar opens a form that creates an issue in the repository through `POST /api/feedback`. Verified: 685 unit tests and the browser tests green. Pending outside the code: `GITHUB_ISSUES_TOKEN` in Vercel Production and one real report from production. The project moved to Artificer v0.5 (work mode `wand`, Learning on).
 
 ## Blockers
 - `gh` is not installed: PRs are opened by the owner from the GitHub compare link.

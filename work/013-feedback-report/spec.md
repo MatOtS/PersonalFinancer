@@ -1,6 +1,6 @@
 # 013: Feedback report
 
-Status: approved
+Status: done (verified by the owner's manual QA, the green gate and the verification of the work item, 2026-12-15)
 Size: feature
 
 ## Intent
