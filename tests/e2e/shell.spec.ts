@@ -69,6 +69,9 @@ test("keyboard only: reach the navigation and change the theme", async ({
   await expect(page.getByRole("link", { name: "Ajustes" })).toBeFocused();
 
   await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Reportar" })).toBeFocused();
+
+  await page.keyboard.press("Tab");
   await expect(page.getByRole("radio", { name: "Sistema" })).toBeFocused();
 
   await page.keyboard.press("ArrowRight");

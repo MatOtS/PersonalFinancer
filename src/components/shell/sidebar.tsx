@@ -5,6 +5,7 @@ import {
   UploadSimpleIcon,
   WalletIcon,
 } from "@phosphor-icons/react/ssr";
+import { ReportButton } from "@/components/feedback/report-button";
 import type { ThemePreference } from "@/domain/theme";
 import { NavItem } from "./nav-item";
 import { SignOutButton } from "./sign-out-button";
@@ -46,6 +47,7 @@ export const Sidebar = ({ email, themePreference }: SidebarProps) => {
       </nav>
 
       <div className="mt-auto flex flex-col gap-3 border-t border-border pt-4">
+        <ReportButton />
         <ThemeControl initialPreference={themePreference} />
         {/* Cut with "..." on one line; the full email is in the title (FR-26). */}
         <p title={email} className="truncate px-3 text-small text-text-muted">

@@ -1,18 +1,19 @@
 # Project status
 
-Last updated: 2026-11-19
+Last updated: 2026-12-15
 
 ## Status
 - Project phase: in production (first deploy 2026-11-19, see `docs/deploy.md`)
-- Active work: 013-feedback-report (spec and map approved, 5 slices, `core`; branch `feat/013-feedback-report`; S1 and S2 done and committed; S3 done (the endpoint `src/app/api/feedback/route.ts`, 10 route tests by the owner, `npm run check` green), commit pending; S4 (button and form) and S5 (browser tests and docs) pending); production runs on Vercel + Supabase
-- Next step: commit S3 (the owner orders it), then `/artificer-build 013 S4` (`text-area-field.tsx`, `report-form.tsx`, `report-button.tsx`, `sidebar.tsx`, `.env.example`; split into S4a form and S4b button if over 200 lines). The owner adds `GITHUB_ISSUES_TOKEN` to Vercel Production before the real report test
+- Active work: 013-feedback-report (spec and map approved, 5 slices, `wand` with Learning on; branch `feat/013-feedback-report`; S1 to S4 committed, S5 done (browser tests of the report form, Tab order in `shell.spec.ts` and `keyboard.spec.ts`, docs) waiting for the commit; all slices checked, next is the verification of the work item); production runs on Vercel + Supabase
+- Next step: `/artificer-verify 013` (all five slices are done); then commit S5, open the PR and merge (the owner decides). The owner adds `GITHUB_ISSUES_TOKEN` to Vercel Production before the real report test
 
 ## Workflow
 - Ownership: own
 - Mode: automatic
 - Artificer files: tracked
-- Learning: off
-- Framework: Artificer v0.3
+- Work mode: wand
+- Learning: on
+- Framework: Artificer v0.5
 
 ## Work items
 | NNN | Name | Size | Status | Slices |
@@ -29,7 +30,7 @@ Last updated: 2026-11-19
 | 010 | invoice-payment | small | done (owner QA) | 3/3 |
 | 011 | home-dashboard | feature | done (owner QA) | 10/10 |
 | 012 | freelance-dashboard | small | done (owner QA) | 4/4 |
-| 013 | feedback-report | feature | S3 done | 3/5 slices |
+| 013 | feedback-report | feature | S5 done, verifying | 5/5 slices |
 
 ## Key decisions
 - 2026-10-05 Rebuild from scratch in the same repo. Project phases are decided from zero, not documented from the old code (treated as a **new** project).

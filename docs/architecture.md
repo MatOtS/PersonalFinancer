@@ -96,6 +96,7 @@ Rules for every table:
 |---|---|---|
 | Supabase | Database, auth, storage (invoice logo) | Free, reusing the legacy project with its schema dropped |
 | Vercel | Hosting of the Next.js app | Hobby (personal, non-commercial use) |
+| GitHub | Issues of the feedback report (REST API, called with `fetch` from the server) | Free |
 
 Environment variables (names only):
 
@@ -105,8 +106,19 @@ Environment variables (names only):
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | App (local `.env.local`, Vercel) | Public key, safe in the browser because RLS protects the data |
 | `SUPABASE_ACCESS_TOKEN` | Maintainer's machine only | For `supabase link` and `db push`; never in the app or the repo |
 | `SUPABASE_DB_PASSWORD` | Maintainer's machine only | Same |
+| `GITHUB_ISSUES_TOKEN` | Server only (local `.env.local`, Vercel Production) | Optional secret, never `NEXT_PUBLIC_`. Fine-grained token limited to this repository with Issues read and write. Without it the report button answers that the service is not configured; the rest of the app is not affected |
 
 No service-role key in the app.
+
+## Feedback report (work item 013)
+
+A button in the sidebar opens a form (type, title, message). Sending it creates an issue in `MatOtS/PersonalFinancer`, assigned to `MatOtS`, with the label `bug` or `enhancement`. The repository is public, so the form shows a fixed notice that reports are public.
+
+- **Endpoint:** `POST /api/feedback`, a route handler. The proxy does not cover `/api`, so the route checks the session itself, as its first line. It needs `Content-Type: application/json`.
+- **Answers:** 200 `{ ok: true }`; 401 no session; 403 a request that is not JSON or has no `type`, `title`, `message` and `page` as texts (no body); 422 `{ errors }` with one text per wrong field; 502 GitHub failed or refused; 503 `GITHUB_ISSUES_TOKEN` is missing.
+- **Rules:** `src/domain/feedback.ts` (validation, route of the page without `?` or invoice id, body of the issue). The call to GitHub is `src/lib/github/issues.ts`, which never throws and uses the shared 15 s timeout.
+- **No user data in the issue:** no name, email or id; only the text written, the route of the page and the date. The text is sent as written (Markdown and `@mentions` included).
+- **Only protection against double sending:** the send button is disabled while sending. There is no limit of reports per user or per time (owner decision).
 
 ## Collaboration and public repository
 
