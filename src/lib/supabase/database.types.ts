@@ -144,6 +144,7 @@ export type Database = {
           id: string;
           keyword: string;
           keyword_key: string;
+          subcategory_id: string | null;
           user_id: string;
         };
         Insert: {
@@ -152,6 +153,7 @@ export type Database = {
           id?: string;
           keyword: string;
           keyword_key: string;
+          subcategory_id?: string | null;
           user_id?: string;
         };
         Update: {
@@ -160,12 +162,27 @@ export type Database = {
           id?: string;
           keyword?: string;
           keyword_key?: string;
+          subcategory_id?: string | null;
           user_id?: string;
         };
         Relationships: [
           {
             foreignKeyName: "category_keywords_category_fkey";
             columns: ["category_id", "user_id"];
+            isOneToOne: false;
+            referencedRelation: "categories";
+            referencedColumns: ["id", "user_id"];
+          },
+          {
+            foreignKeyName: "category_keywords_subcategory_category_fkey";
+            columns: ["subcategory_id", "user_id", "category_id"];
+            isOneToOne: false;
+            referencedRelation: "categories";
+            referencedColumns: ["id", "user_id", "parent_id"];
+          },
+          {
+            foreignKeyName: "category_keywords_subcategory_fkey";
+            columns: ["subcategory_id", "user_id"];
             isOneToOne: false;
             referencedRelation: "categories";
             referencedColumns: ["id", "user_id"];
