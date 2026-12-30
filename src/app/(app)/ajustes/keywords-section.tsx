@@ -15,7 +15,11 @@ type Props = { keywords: KeywordRecord[]; categories: CategoryGroups };
 // them, in the import. They are added here (a word is not changed or deleted:
 // the previous app did not either).
 export const KeywordsSection = ({ keywords, categories }: Props) => {
-  const [values, setValues] = useState({ keyword: "", categoryId: "" });
+  const [values, setValues] = useState({
+    keyword: "",
+    categoryId: "",
+    subcategoryId: "",
+  });
   const [state, formAction, pending] = useActionState(
     async (previous: KeywordFormState, formData: FormData) => {
       const next = await addKeywordAction(previous, formData);
@@ -27,6 +31,7 @@ export const KeywordsSection = ({ keywords, categories }: Props) => {
       errors: {},
       message: null,
       saved: false,
+      proposed: null,
     } satisfies KeywordFormState,
   );
   const names = new Map(

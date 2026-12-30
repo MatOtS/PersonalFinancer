@@ -31,7 +31,7 @@ Spec: `work/014-retroactive-categorization/spec.md`
 ## Slices
 - [x] **S1. A keyword can have a subcategory.** Scenarios: A keyword with a subcategory (data). Files: the migration, `billing-isolation.test.sql`, `database.types.ts`.
   - Done when: `npm run db:reset`, `npm run test:db` green with the new cases, types regenerated, `npm run check` green.
-- [ ] **S2. Rules that propose the movements.** Scenarios: Saving a keyword proposes the matching movements, A keyword with a subcategory, Income is included, Nothing to change. Files: `categorize.ts`, `categorize.test.ts`. The same rule serves every movement kind; an older word that also matches wins and the movement is not proposed.
+- [x] **S2. Rules that propose the movements.** Scenarios: Saving a keyword proposes the matching movements, A keyword with a subcategory, Income is included, Nothing to change. Files: `categorize.ts`, `categorize.test.ts`. The same rule serves every movement kind; an older word that also matches wins and the movement is not proposed.
   - Done when: one named test per scenario is green.
 - [ ] **S3. Save the word with its subcategory and return the proposals; apply the selected ones.** Scenarios: Saving a keyword proposes the matching movements, A keyword with a subcategory, Deselecting one movement and continuing. Files: `keywords.ts` (+ test), `keyword-actions.ts` (+ test).
   - Done when: tests with the data layer faked are green; the apply action writes only the ids it receives.
