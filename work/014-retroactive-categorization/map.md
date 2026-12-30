@@ -29,7 +29,7 @@ Spec: `work/014-retroactive-categorization/spec.md`
 | `tests/e2e/settings.spec.ts` | modify | save a word, review, apply; overwrite warning; undo | main path and undo |
 
 ## Slices
-- [ ] **S1. A keyword can have a subcategory.** Scenarios: A keyword with a subcategory (data). Files: the migration, `billing-isolation.test.sql`, `database.types.ts`.
+- [x] **S1. A keyword can have a subcategory.** Scenarios: A keyword with a subcategory (data). Files: the migration, `billing-isolation.test.sql`, `database.types.ts`.
   - Done when: `npm run db:reset`, `npm run test:db` green with the new cases, types regenerated, `npm run check` green.
 - [ ] **S2. Rules that propose the movements.** Scenarios: Saving a keyword proposes the matching movements, A keyword with a subcategory, Income is included, Nothing to change. Files: `categorize.ts`, `categorize.test.ts`. The same rule serves every movement kind; an older word that also matches wins and the movement is not proposed.
   - Done when: one named test per scenario is green.
