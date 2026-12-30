@@ -71,7 +71,7 @@ export const MovementsTable = ({
   };
 
   return (
-    <div className="max-h-[32rem] overflow-auto rounded-md border border-border">
+    <div className="max-h-[32rem] overflow-auto rounded-md border border-border relative">
       <table className="w-full text-left text-small">
         <caption className="sr-only">{caption}</caption>
         <thead className="sticky top-0 bg-surface">
