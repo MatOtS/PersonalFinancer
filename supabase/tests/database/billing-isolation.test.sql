@@ -4,7 +4,7 @@
 -- Everything is rolled back at the end.
 
 begin;
-select plan(27);
+select plan(30);
 
 insert into auth.users (id) values
   ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'),
@@ -18,7 +18,14 @@ insert into accounts (id, user_id, name, name_key) values
    'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Wise', 'wise');
 insert into categories (id, user_id, kind, name, name_key) values
   ('c0000000-0000-0000-0000-000000000001',
-   'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'expense', 'Home', 'home');
+   'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'expense', 'Home', 'home'),
+  ('c0000000-0000-0000-0000-000000000002',
+   'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'expense', 'Leisure', 'leisure');
+-- A subcategory of Home.
+insert into categories (id, user_id, kind, name, name_key, parent_id) values
+  ('c1000000-0000-0000-0000-000000000001',
+   'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'expense', 'Groceries', 'groceries',
+   'c0000000-0000-0000-0000-000000000001');
 insert into clients (id, user_id, name) values
   ('d0000000-0000-0000-0000-000000000001',
    'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Acme');
@@ -45,6 +52,24 @@ insert into bank_profiles (user_id, account_id, date_column,
 insert into category_keywords (user_id, keyword, keyword_key, category_id) values
   ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Mercadona', 'mercadona',
    'c0000000-0000-0000-0000-000000000001');
+
+-- A word may carry a subcategory, but only one of its own category.
+select lives_ok(
+  $$ insert into category_keywords (user_id, keyword, keyword_key, category_id,
+                                    subcategory_id)
+     values ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Carrefour', 'carrefour',
+             'c0000000-0000-0000-0000-000000000001',
+             'c1000000-0000-0000-0000-000000000001') $$,
+  'A word accepts a subcategory of its category'
+);
+select throws_ok(
+  $$ insert into category_keywords (user_id, keyword, keyword_key, category_id,
+                                    subcategory_id)
+     values ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'Cine', 'cine',
+             'c0000000-0000-0000-0000-000000000002',
+             'c1000000-0000-0000-0000-000000000001') $$,
+  '23503', null, 'A word refuses a subcategory of another category'
+);
 
 -- From here on, every query is made by B.
 set local role authenticated;
@@ -178,6 +203,13 @@ select is(
   (select account_id is null and user_id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'
    from fixed_expenses where id = 'f0000000-0000-0000-0000-000000000001'),
   true, 'Deleting the account keeps the fixed expense without it'
+);
+delete from categories where id = 'c1000000-0000-0000-0000-000000000001';
+select is(
+  (select subcategory_id is null
+          and category_id = 'c0000000-0000-0000-0000-000000000001'
+   from category_keywords where keyword_key = 'carrefour'),
+  true, 'Deleting the subcategory keeps the word without it'
 );
 delete from categories where id = 'c0000000-0000-0000-0000-000000000001';
 select is_empty(

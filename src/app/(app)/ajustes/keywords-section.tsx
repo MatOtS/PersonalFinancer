@@ -1,13 +1,21 @@
 "use client";
 
-import { startTransition, useActionState, useState } from "react";
-import { categoryOptions } from "@/components/movements/movement-form-options";
+import { startTransition, useActionState, useRef, useState } from "react";
+import {
+  categoryOptions,
+  subcategoryOptions,
+} from "@/components/movements/movement-form-options";
 import { Button } from "@/components/ui/button";
 import { SelectField } from "@/components/ui/select-field";
 import { TextField } from "@/components/ui/text-field";
 import type { CategoryGroups } from "@/data/categories";
 import type { KeywordRecord } from "@/data/keywords";
-import { addKeywordAction, type KeywordFormState } from "./keyword-actions";
+import {
+  addKeywordAction,
+  type KeywordFormState,
+  type KeywordProposal,
+} from "./keyword-actions";
+import { KeywordReview } from "./keyword-review";
 
 type Props = { keywords: KeywordRecord[]; categories: CategoryGroups };
 
@@ -15,11 +23,19 @@ type Props = { keywords: KeywordRecord[]; categories: CategoryGroups };
 // them, in the import. They are added here (a word is not changed or deleted:
 // the previous app did not either).
 export const KeywordsSection = ({ keywords, categories }: Props) => {
-  const [values, setValues] = useState({ keyword: "", categoryId: "" });
+  const [values, setValues] = useState({
+    keyword: "",
+    categoryId: "",
+    subcategoryId: "",
+  });
+  // What the word just saved would change in the movements already saved.
+  const [review, setReview] = useState<KeywordProposal | null>(null);
+  const submitRef = useRef<HTMLButtonElement>(null);
   const [state, formAction, pending] = useActionState(
     async (previous: KeywordFormState, formData: FormData) => {
       const next = await addKeywordAction(previous, formData);
       setValues(next.values);
+      if (next.proposed) setReview(next.proposed);
       return next;
     },
     {
@@ -27,11 +43,14 @@ export const KeywordsSection = ({ keywords, categories }: Props) => {
       errors: {},
       message: null,
       saved: false,
+      proposed: null,
     } satisfies KeywordFormState,
   );
-  const names = new Map(
-    [...categories.expense, ...categories.income].map((c) => [c.id, c.name]),
-  );
+  const names = new Map<string, string>();
+  for (const category of [...categories.expense, ...categories.income]) {
+    names.set(category.id, category.name);
+    for (const sub of category.subcategories) names.set(sub.id, sub.name);
+  }
 
   return (
     <section
@@ -82,14 +101,36 @@ export const KeywordsSection = ({ keywords, categories }: Props) => {
             options={categoryOptions(categories)}
             value={values.categoryId || null}
             onValueChange={(id) =>
-              setValues((current) => ({ ...current, categoryId: id ?? "" }))
+              // The subcategory belongs to the category: a new one clears it.
+              setValues((current) => ({
+                ...current,
+                categoryId: id ?? "",
+                subcategoryId: "",
+              }))
             }
             placeholder="Categoría de la palabra"
             error={state.errors.category}
           />
         </div>
+        <div className="w-56">
+          <SelectField
+            label="Subcategoría"
+            name="subcategoryId"
+            options={subcategoryOptions(categories, values.categoryId || null)}
+            value={values.subcategoryId || null}
+            onValueChange={(id) =>
+              setValues((current) => ({ ...current, subcategoryId: id ?? "" }))
+            }
+            placeholder="Subcategoría (opcional)"
+          />
+        </div>
         <div className="pt-[26px]">
-          <Button type="submit" variant="primary" disabled={pending}>
+          <Button
+            ref={submitRef}
+            type="submit"
+            variant="primary"
+            disabled={pending}
+          >
             Añadir palabra
           </Button>
         </div>
@@ -107,11 +148,25 @@ export const KeywordsSection = ({ keywords, categories }: Props) => {
             >
               <span className="font-semibold">{item.keyword}</span>
               <span className="text-small text-text-muted">
-                {names.get(item.categoryId) ?? ""}
+                {[item.categoryId, item.subcategoryId]
+                  .flatMap((id) => (id ? [names.get(id) ?? ""] : []))
+                  .join(" / ")}
               </span>
             </li>
           ))}
         </ul>
+      )}
+      {review && (
+        <KeywordReview
+          key={review.keywordId}
+          open
+          onOpenChange={(open) => {
+            if (!open) setReview(null);
+          }}
+          returnFocusTo={submitRef}
+          proposed={review}
+          categories={categories}
+        />
       )}
     </section>
   );
