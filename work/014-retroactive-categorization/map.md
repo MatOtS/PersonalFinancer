@@ -37,7 +37,7 @@ Spec: `work/014-retroactive-categorization/spec.md`
   - Done when: tests with the data layer faked are green; the apply action writes only the ids it receives.
 - [x] **S4. The form and the review list.** Scenarios: Saving a keyword proposes the matching movements, Deselecting one movement and continuing, Nothing to change. Files: `keywords-section.tsx`, `keyword-review.tsx` (+ test).
   - Done when: component tests green; at 1280 px in light and dark the list scrolls inside the modal.
-- [ ] **S5. Overwrite warning.** Scenarios: Overwriting needs a warning, Cancelling the warning keeps the selection. Files: `keyword-review.tsx` (+ test), `keyword-actions.ts` if the server also refuses overwriting without the flag.
+- [x] **S5. Overwrite warning.** Scenarios: Overwriting needs a warning, Cancelling the warning keeps the selection. Files: `keyword-review.tsx` (+ test), `keyword-actions.ts` if the server also refuses overwriting without the flag.
   - Done when: tests green; cancelling the warning leaves the same checkboxes checked.
 - [ ] **S6. Undo.** Scenarios: Undo the last application. Files: `keyword-undo.ts` (+ test), `keyword-undo-storage.ts`, `keyword-actions.ts`, the toast in `keyword-review.tsx`, `tests/e2e/settings.spec.ts`.
   - Done when: unit tests green; e2e covers save, apply and undo; an expired undo (more than 48 h) is dropped.

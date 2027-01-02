@@ -2,9 +2,11 @@
 
 import { useState, useTransition, type RefObject } from "react";
 import { Button } from "@/components/ui/button";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Modal } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/toast";
 import type { CategoryGroups } from "@/data/categories";
+import { countSelectedOverwrites } from "@/domain/categorize";
 import { applyKeywordAction, type KeywordProposal } from "./keyword-actions";
 import { categoryLabel, KeywordReviewList } from "./keyword-review-list";
 
@@ -44,6 +46,7 @@ export const KeywordReview = ({
     () => new Set(proposals.map((proposal) => proposal.id)),
   );
   const [error, setError] = useState<string | null>(null);
+  const [warning, setWarning] = useState(false);
   const [pending, startTransition] = useTransition();
   const toast = useToast();
   const names = namesOf(categories);
@@ -57,8 +60,14 @@ export const KeywordReview = ({
       return next;
     });
 
+  const overwrites = countSelectedOverwrites(proposals, selected);
+
+  // Asks first when a selected movement already has a category.
+  const requestApply = () => (overwrites > 0 ? setWarning(true) : apply());
+
   const apply = () =>
     startTransition(async () => {
+      setWarning(false);
       const result = await applyKeywordAction(proposed.keywordId, [
         ...selected,
       ]);
@@ -77,7 +86,16 @@ export const KeywordReview = ({
   return (
     <Modal
       open={open}
-      onOpenChange={onOpenChange}
+      // While the warning is open, Escape belongs to the warning: Base UI
+      // handles the key first, so the warning is closed here and the list
+      // stays open with its selection.
+      onOpenChange={(next) => {
+        if (!next && warning) {
+          setWarning(false);
+          return;
+        }
+        onOpenChange(next);
+      }}
       title="Movimientos que cambiarían"
       returnFocusTo={returnFocusTo}
     >
@@ -128,11 +146,23 @@ export const KeywordReview = ({
         <Button
           variant="primary"
           disabled={selected.size === 0 || pending}
-          onClick={apply}
+          onClick={requestApply}
         >
           {`Aplicar a ${movements(selected.size)}`}
         </Button>
       </div>
+      <ConfirmDialog
+        open={warning}
+        title="¿Sobrescribir categorías?"
+        description={
+          overwrites === 1
+            ? "1 de los movimientos seleccionados ya tiene categoría. Si continúas, se reemplazará."
+            : `${overwrites} de los movimientos seleccionados ya tienen categoría. Si continúas, se reemplazará.`
+        }
+        confirmLabel="Sobrescribir"
+        onConfirm={apply}
+        onCancel={() => setWarning(false)}
+      />
     </Modal>
   );
 };

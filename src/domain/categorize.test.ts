@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  countSelectedOverwrites,
   matchCategory,
   proposeForKeyword,
   validateKeyword,
@@ -165,5 +166,31 @@ describe("The movements that a new word proposes", () => {
     expect(result.proposals.map((p) => p.id)).toEqual(["m1"]);
     expect(result.proposals[0]?.overwrites).toBe(false);
     expect(result.overwriteCount).toBe(0);
+  });
+});
+
+describe("countSelectedOverwrites", () => {
+  const result = proposeForKeyword(
+    { keyword: "carrefour", categoryId: "food", subcategoryId: "groceries" },
+    [],
+    [
+      movement("m1", "Carrefour"),
+      movement("m2", "Carrefour", { categoryId: "shopping" }),
+      movement("m3", "Carrefour", { categoryId: "leisure" }),
+    ],
+  );
+
+  it("counts only the selected movements that already have another category", () => {
+    expect(
+      countSelectedOverwrites(result.proposals, new Set(["m1", "m2", "m3"])),
+    ).toBe(2);
+    expect(
+      countSelectedOverwrites(result.proposals, new Set(["m1", "m3"])),
+    ).toBe(1);
+  });
+
+  it("is zero when no selected movement would overwrite", () => {
+    expect(countSelectedOverwrites(result.proposals, new Set(["m1"]))).toBe(0);
+    expect(countSelectedOverwrites(result.proposals, new Set())).toBe(0);
   });
 });

@@ -85,6 +85,15 @@ export function proposeForKeyword(
   };
 }
 
+// How many of the selected proposals would overwrite a category the movement
+// already has. The warning only counts what is still selected.
+export function countSelectedOverwrites(
+  proposals: Proposal[],
+  selected: ReadonlySet<string>,
+): number {
+  return proposals.filter((p) => p.overwrites && selected.has(p.id)).length;
+}
+
 export const MAX_KEYWORD_LENGTH = 50;
 export const EMPTY_KEYWORD = "Introduce una palabra";
 export const MISSING_KEYWORD_CATEGORY = "Elige una categoría";
