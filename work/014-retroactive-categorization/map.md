@@ -33,9 +33,9 @@ Spec: `work/014-retroactive-categorization/spec.md`
   - Done when: `npm run db:reset`, `npm run test:db` green with the new cases, types regenerated, `npm run check` green.
 - [x] **S2. Rules that propose the movements.** Scenarios: Saving a keyword proposes the matching movements, A keyword with a subcategory, Income is included, Nothing to change. Files: `categorize.ts`, `categorize.test.ts`. The same rule serves every movement kind; an older word that also matches wins and the movement is not proposed.
   - Done when: one named test per scenario is green.
-- [ ] **S3. Save the word with its subcategory and return the proposals; apply the selected ones.** Scenarios: Saving a keyword proposes the matching movements, A keyword with a subcategory, Deselecting one movement and continuing. Files: `keywords.ts` (+ test), `keyword-actions.ts` (+ test).
+- [x] **S3. Save the word with its subcategory and return the proposals; apply the selected ones.** Scenarios: Saving a keyword proposes the matching movements, A keyword with a subcategory, Deselecting one movement and continuing. Files: `keywords.ts` (+ test), `keyword-actions.ts` (+ test).
   - Done when: tests with the data layer faked are green; the apply action writes only the ids it receives.
-- [ ] **S4. The form and the review list.** Scenarios: Saving a keyword proposes the matching movements, Deselecting one movement and continuing, Nothing to change. Files: `keywords-section.tsx`, `keyword-review.tsx` (+ test).
+- [x] **S4. The form and the review list.** Scenarios: Saving a keyword proposes the matching movements, Deselecting one movement and continuing, Nothing to change. Files: `keywords-section.tsx`, `keyword-review.tsx` (+ test).
   - Done when: component tests green; at 1280 px in light and dark the list scrolls inside the modal.
 - [ ] **S5. Overwrite warning.** Scenarios: Overwriting needs a warning, Cancelling the warning keeps the selection. Files: `keyword-review.tsx` (+ test), `keyword-actions.ts` if the server also refuses overwriting without the flag.
   - Done when: tests green; cancelling the warning leaves the same checkboxes checked.

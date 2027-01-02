@@ -1,11 +1,11 @@
 # Project status
 
-Last updated: 2026-12-15
+Last updated: 2026-12-31
 
 ## Status
 - Project phase: in production (first deploy 2026-11-19, see `docs/deploy.md`)
-- Active work: 014-retroactive-categorization (S1 and S2 done, S3 next). Production runs on Vercel + Supabase
-- Next step: `/artificer-build 014` (S3: save the word and return proposals). Pending outside the code: `GITHUB_ISSUES_TOKEN` in Vercel Production (see `docs/deploy.md`)
+- Active work: 014-retroactive-categorization (S1 to S4 done). Production runs on Vercel + Supabase
+- Next step: `/artificer-build 014` (S5: overwrite warning)
 
 ## Workflow
 - Ownership: own
@@ -31,7 +31,7 @@ Last updated: 2026-12-15
 | 011 | home-dashboard | feature | done (owner QA) | 10/10 |
 | 012 | freelance-dashboard | small | done (owner QA) | 4/4 |
 | 013 | feedback-report | feature | done (owner QA) | 5/5 |
-| 014 | retroactive-categorization | feature | map approved | 2/6 |
+| 014 | retroactive-categorization | feature | map approved | 4/6 |
 
 ## Key decisions
 - 2026-10-05 Rebuild from scratch in the same repo. Project phases are decided from zero, not documented from the old code (treated as a **new** project).

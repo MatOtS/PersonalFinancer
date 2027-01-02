@@ -12,6 +12,7 @@ import {
 // What a new word would change in the movements already saved (work item 014).
 export type KeywordProposal = {
   keywordId: string;
+  keyword: string;
   proposals: Proposal[];
   overwriteCount: number;
 };
@@ -95,7 +96,12 @@ export async function addKeywordAction(
     proposed:
       proposals.length === 0
         ? null
-        : { keywordId: result.keyword.id, proposals, overwriteCount },
+        : {
+            keywordId: result.keyword.id,
+            keyword: result.keyword.keyword,
+            proposals,
+            overwriteCount,
+          },
   };
 }
 
